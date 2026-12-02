@@ -5,3 +5,4 @@
   - the empty kotlin-stdlib-jdk7/-jdk8 libraries are removed together with the kotlin-stdlib they require
   - jars that can't be patched are logged and skipped instead of crashing the game
 - forge (1.20.1 only): fix the crash with Essential (`Module kotlin.stdlib not found, required by kotlin.stdlib.jdk7`): empty Kotlin modules whose required module is gone are dropped when the module layer is built
+- build(deps): bump org.jetbrains.kotlin.jvm from 2.4.21 to 2.5.0
