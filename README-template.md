@@ -72,4 +72,4 @@ Additionally, you can annotate a method with `@SubscribeEvent` to adjust the lis
 
 ### Other
 
-If you need help with any of my mods, just join my [discord server](https://nyon.dev/discord).
+If you need help with any of my mods, just join my [discord server](https://nyon.dev/discord?utm_source=klf).
