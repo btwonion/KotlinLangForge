@@ -1,1 +1,2 @@
 - build(deps): bump org.jetbrains.kotlin.jvm from 2.4.21 to 2.5.0
+- add support for 26.4
