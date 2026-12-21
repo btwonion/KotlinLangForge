@@ -49,7 +49,7 @@ repositories {
 }
 
 dependencies {
-    implementation("dev.nyon:KotlinLangForge:2.20.2-k2.5.0-$lpVersion+$loader")
+    implementation("dev.nyon:KotlinLangForge:2.21.0-k2.5.0-$lpVersion+$loader")
 }
 ```
 
