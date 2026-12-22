@@ -90,8 +90,10 @@ dependencies {
     ksp(project(":klf-processor"))
 
     inclusions.forEach {
-        if (listOf("2.0").contains(lPVersion)) apiAndShadow(it)
-        else api(include(it)!!)
+        if (listOf("2.0").contains(lPVersion)) {
+            apiAndShadow(it)
+            compileOnly(it)
+        } else api(include(it)!!)
     }
 }
 
@@ -179,6 +181,8 @@ tasks {
     withType<ShadowJar> {
         archiveClassifier = "shadow"
         configurations = listOf(apiAndShadow)
+
+        filesMatching("**/*.kotlin_module") { duplicatesStrategy = DuplicatesStrategy.INCLUDE }
 
         class DontIncludeMcFilesTransformer :
             com.github.jengelman.gradle.plugins.shadow.transformers.ResourceTransformer {

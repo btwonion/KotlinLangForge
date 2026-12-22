@@ -15,7 +15,6 @@ import java.util.function.Supplier
 import java.util.function.Consumer
 *///?}
 
-@Suppress("NO_REFLECTION_IN_CLASS_PATH")
 class KotlinModContainer(val info: IModInfo, entrypoints: List<String>, gameLayer: ModuleLayer, val scanResults: ModFileScanData) : ModContainer(info) {
     companion object {
         internal val LOGGER: Logger = LogManager.getLogger()
