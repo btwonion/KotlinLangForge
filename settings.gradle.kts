@@ -16,6 +16,8 @@ plugins {
     id("dev.kikugie.stonecutter") version "0.10.1"
 }
 
+include("klf-processor")
+
 stonecutter {
     kotlinController = true
 

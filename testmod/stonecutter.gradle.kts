@@ -6,7 +6,7 @@ stonecutter active "3.1-neoforge"
 stonecutter parameters {
     val split = node.metadata.project.split("-")
     val lPVersion = split[0]
-    dependencies["lp"] = lPVersion
+    targets["lp"] = lPVersion
 
     val loader = split[1]
     listOf("forge", "neoforge").forEach {

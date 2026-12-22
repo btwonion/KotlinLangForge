@@ -92,20 +92,8 @@ internal object MinecraftVersionCompatibility {
         val installedArtifact = artifactFilename?.let { " Installed artifact: $it." }.orEmpty()
         val displayedLoader = loader?.let { " on $it" }.orEmpty()
         val supportedVersions = buildInfo.supportedMinecraftVersions.joinToString(", ")
-        val requiredLine = when (loader) {
-            "forge" -> when (minecraftVersion) {
-                "1.16.5" -> "1.0"
-                in FORGE_2_MINECRAFT_VERSIONS -> "2.0"
-                else -> null
-            }
-            "neoforge" -> when (minecraftVersion) {
-                in NEOFORGE_2_MINECRAFT_VERSIONS -> "2.0"
-                in NEOFORGE_3_MINECRAFT_VERSIONS -> "3.0"
-                in NEOFORGE_31_MINECRAFT_VERSIONS -> "3.1"
-                else -> null
-            }
-            else -> null
-        }
+        val requiredLine = if (loader == "forge" && minecraftVersion == "1.16.5") "1.0"
+        else SupportedMinecraftVersions.byLoader[loader]?.entries?.firstOrNull { minecraftVersion in it.value }?.key
         val lineGuidance = requiredLine?.let { " Choose compatibility line $it for $loader." }.orEmpty()
         val encodedMinecraftVersion = URLEncoder.encode(minecraftVersion, StandardCharsets.UTF_8)
         val downloadLink = "https://modrinth.com/mod/kotlin-lang-forge/versions?g=$encodedMinecraftVersion" +
@@ -119,12 +107,6 @@ internal object MinecraftVersionCompatibility {
                 "combination is not supported; use a listed combination."
         )
     }
-
-    // These are published compatibility lines, not numeric Minecraft-version ranges (26.x is not 1.x).
-    private val FORGE_2_MINECRAFT_VERSIONS = setOf("1.17.1", "1.18.2", "1.19.2", "1.19.4", "1.20.1", "1.20.2", "1.20.3", "1.20.4")
-    private val NEOFORGE_2_MINECRAFT_VERSIONS = setOf("1.20.2", "1.20.3", "1.20.4")
-    private val NEOFORGE_3_MINECRAFT_VERSIONS = setOf("1.20.5", "1.20.6", "1.21", "1.21.1", "1.21.2", "1.21.3", "1.21.4", "1.21.5", "1.21.6", "1.21.7", "1.21.8")
-    private val NEOFORGE_31_MINECRAFT_VERSIONS = setOf("1.21.9", "1.21.10", "1.21.11", "26.1", "26.1.1", "26.1.2", "26.2", "26.3", "26.4")
 
     private fun loadBuildInfo(): KlfBuildInfo {
         val properties = Properties()

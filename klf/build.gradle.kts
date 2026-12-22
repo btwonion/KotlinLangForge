@@ -10,6 +10,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     alias(libs.plugins.kotlin)
+    alias(libs.plugins.ksp)
     alias(libs.plugins.architectury.loom)
     alias(libs.plugins.mod.publish)
     alias(libs.plugins.shadow)
@@ -86,9 +87,17 @@ dependencies {
     }
     else "neoForge"("net.neoforged:neoforge:${property("vers.deps.fml")}")
 
+    ksp(project(":klf-processor"))
+
     inclusions.forEach {
         if (listOf("2.0").contains(lPVersion)) apiAndShadow(it)
         else api(include(it)!!)
+    }
+}
+
+ksp {
+    parent!!.childProjects.forEach { (node, nodeProject) ->
+        arg("klf.minecraftVersions.$node", nodeProject.property("vers.supportedMcVersions").toString())
     }
 }
 
@@ -262,9 +271,8 @@ publishMods {
     }
 
     github {
-        repository = githubRepo
         accessToken = providers.environmentVariable("GITHUB_TOKEN")
-        commitish = property("mod.main-branch").toString()
+        parent(project(":klf").tasks.named("publishGithub"))
     }
 }
 

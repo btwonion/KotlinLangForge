@@ -8,13 +8,14 @@ import java.time.Instant
 
 plugins {
     id("dev.kikugie.stonecutter")
+    alias(libs.plugins.mod.publish)
 }
 stonecutter active "3.1-neoforge"
 
 stonecutter parameters {
     val split = node.metadata.project.split("-")
     val lPVersion = split[0]
-    dependencies["lp"] = lPVersion
+    targets["lp"] = lPVersion
 
     val loader = split[1]
     listOf("forge", "neoforge").forEach {
@@ -49,10 +50,28 @@ val color = property("mod.color").toString().toInt()
 val supportedLoaders = property("mod.supported-loaders").toString().split(',').map { loader ->
     loader.replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() }
 }
+val featureVersion = "$majorVersion${if (betaVersion != 0) "-beta$betaVersion" else ""}-k$kotlinVersion"
+
+publishMods {
+    version = featureVersion
+    displayName = "v$featureVersion"
+    changelog = buildString {
+        append("# v$featureVersion\n")
+        if (betaVersion != 0) appendLine("### As this is still a beta version, this version can contain bugs. Feel free to report ANY misbehaviours and errors!")
+        append(rootProject.file("changelog.md").readText())
+    }
+    type = if (betaVersion != 0) BETA else STABLE
+
+    github {
+        repository = repo
+        accessToken = providers.environmentVariable("GITHUB_TOKEN")
+        commitish = property("mod.main-branch").toString()
+        allowEmptyFiles = true
+    }
+}
+
 tasks.register("postUpdate") {
     group = "mod"
-
-    val featureVersion = "$majorVersion${if (betaVersion != 0) "-beta$betaVersion" else ""}-k$kotlinVersion"
 
     val url = providers.environmentVariable("DISCORD_WEBHOOK").orNull ?: return@register
     val roleId = providers.environmentVariable("DISCORD_ROLE_ID").orNull ?: return@register

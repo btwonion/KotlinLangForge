@@ -1,11 +1,16 @@
 [versions]
 kotlin = "2.5.0"
-mod-publish = "2.1+"
+ksp = "2.3.16"
+mod-publish = "2.2.1"
 architectury-loom = "1.17-SNAPSHOT"
 shadow = "9.6.1"
 
+[libraries]
+ksp-api = { module = "com.google.devtools.ksp:symbol-processing-api", version.ref = "ksp" }
+
 [plugins]
 kotlin = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 architectury-loom = { id = "dev.architectury.loom", version.ref = "architectury-loom" }
 mod-publish = { id = "me.modmuss50.mod-publish-plugin", version.ref = "mod-publish" }
 shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
